@@ -1,0 +1,16 @@
+{
+  "name": "Summit Ridge Roofing",
+  "trade": "roofing",
+  "city": "Columbus",
+  "phone": "(614) 555-0142",
+  "address": "Columbus, OH",
+  "hours": "Mon–Sat 7am–6pm",
+  "rating": 4.9,
+  "review_count": 63,
+  "years_in_business": 12,
+  "service_areas": ["Columbus", "Dublin", "Westerville", "Hilliard", "Grove City"],
+  "reviews": [
+    {"text": "They replaced our whole roof in a day and left the yard cleaner than they found it.", "author": "Jenna R.", "stars": 5},
+    {"text": "Honest inspection: told us we only needed a repair, not a new roof.", "author": "Carlos M.", "stars": 5}
+  ]
+}

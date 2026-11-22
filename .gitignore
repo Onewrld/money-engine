@@ -1,0 +1,4 @@
+output/
+__pycache__/
+crm.db
+.env

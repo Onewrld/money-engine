@@ -1,0 +1,321 @@
+<title>Preview-First Agency Playbook</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky contents rail on the left, one reading column; collapses to a single column on phones. */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --fg:#14171F; --muted:#5A6272; --line:#E1E4EA;
+  --accent:#1F4FD1; --accent-soft:#E7EDFC; --amber:#B4690E; --amber-soft:#FBF0DF; --good:#13795B;
+  --code-bg:#0F1320; --code-fg:#DCE3F5;
+  --display:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161A23; --fg:#E8EBF2; --muted:#9AA3B5; --line:#272D3A;
+  --accent:#7EA2FF; --accent-soft:#1B2540; --amber:#F0B45A; --amber-soft:#2B2213; --good:#4CC79B;
+  --code-bg:#0A0D14; --code-fg:#DCE3F5; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161A23; --fg:#E8EBF2; --muted:#9AA3B5; --line:#272D3A;
+  --accent:#7EA2FF; --accent-soft:#1B2540; --amber:#F0B45A; --amber-soft:#2B2213; --good:#4CC79B;
+  --code-bg:#0A0D14; --code-fg:#DCE3F5; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);margin:0}
+.shell{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px 96px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc b{display:block;font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:4px;counter-reset:t}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:4px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+main{min-width:0;max-width:760px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 14px}
+.lede{font-size:19px;color:var(--muted);margin-top:18px;max-width:640px}
+section{padding-top:64px;scroll-margin-top:24px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:32px}
+.facts div{background:var(--surface);padding:18px 20px}
+.facts strong{display:block;font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}
+.facts span{color:var(--muted);font-size:14px}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:15px}
+.note b{color:var(--amber)}
+ul.check{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}
+ul.check li{padding-left:28px;position:relative}
+ul.check li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:7px;border-left:2px solid var(--good);border-bottom:2px solid var(--good);transform:rotate(-45deg)}
+pre{background:var(--code-bg);color:var(--code-fg);font:13.5px/1.6 var(--mono);padding:16px 18px;border-radius:10px;overflow-x:auto;margin:0 0 16px}
+code{font-family:var(--mono);font-size:.9em;background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tier.main{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.tier .price{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.tier .price small{font-size:14px;color:var(--muted);font-weight:500;font-family:var(--body)}
+.tier p{font-size:14px;color:var(--muted);margin:0}
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;gap:22px}
+.calc .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.calc label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.calc label span.v{font-family:var(--mono);color:var(--accent);font-weight:500}
+.calc .row{display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.out div{background:var(--bg);padding:14px 16px}
+.out strong{display:block;font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.out span{font-size:13px;color:var(--muted)}
+.out .hl strong{color:var(--good)}
+.fine{font-size:13px;color:var(--muted)}
+.day{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day b{font-family:var(--mono);font-size:13px;color:var(--accent);font-weight:500;padding-top:2px}
+.day p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:880px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:28px 72px}
+  nav.toc{position:static;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface)}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+  .facts,.tiers{grid-template-columns:minmax(0,1fr)}
+  .calc .inputs{grid-template-columns:minmax(0,1fr)}
+  .out{grid-template-columns:1fr 1fr}
+  .day{grid-template-columns:64px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <b>Playbook</b>
+  <ol>
+    <li><a href="#model">The model</a></li>
+    <li><a href="#offer">Offer &amp; pricing</a></li>
+    <li><a href="#setup">$0 setup</a></li>
+    <li><a href="#leads">Finding leads</a></li>
+    <li><a href="#machine">Running the machine</a></li>
+    <li><a href="#outreach">Outreach rules</a></li>
+    <li><a href="#close">Closing</a></li>
+    <li><a href="#deliver">Delivery</a></li>
+    <li><a href="#math">Revenue math</a></li>
+    <li><a href="#plan">14-day plan</a></li>
+    <li><a href="#next">After client #5</a></li>
+  </ol>
+</nav>
+
+<main>
+<header>
+  <div class="eyebrow">Local website agency · starting from $0</div>
+  <h1>Build their website first. Then ask for the sale.</h1>
+  <p class="lede">Find local businesses with no real website, generate a polished preview of their site in seconds, and send it to the owner. The machine in <code>site-agency/</code> does the lead ranking, the site building and the outreach writing. Your job is volume and conversations.</p>
+  <div class="facts">
+    <div><strong>$0</strong><span>to start (free hosting, free payment links)</span></div>
+    <div><strong>~2 min</strong><span>per personalised preview site</span></div>
+    <div><strong>$497 + $49/mo</strong><span>suggested price per client</span></div>
+  </div>
+</header>
+
+<section id="model">
+  <div class="eyebrow">01 · The model</div>
+  <h2>Why preview-first works</h2>
+  <p>Many owners of roofing companies, barbershops and cleaning businesses know they should have a website, but buying one feels like a vague, expensive project. A cold pitch asks them to imagine the result. A preview shows the result with their name, their reviews and their phone number already on it. That changes the question from "do I want a website?" to "do I want this website?"</p>
+  <p>The work per lead is close to zero because the generator writes the site. The real cost is your time sending outreach and talking to owners, which is why the playbook is built around volume.</p>
+  <div class="note"><b>No guarantees.</b> This is a sales business. Income depends on how many owners you contact and how well you follow up. The numbers on this page are planning assumptions. Replace them with your own as soon as you have a week of real data in <code>tracker.csv</code>.</div>
+</section>
+
+<section id="offer">
+  <div class="eyebrow">02 · Offer &amp; pricing</div>
+  <h2>One clear offer, two upsells</h2>
+  <div class="tiers">
+    <div class="tier main"><h3 style="margin:0">Launch</h3><div class="price">$497 <small>+ $49/mo</small></div><p>The site you previewed, live on their domain within 3 days. Hosting, small edits, quote-form notifications and a yearly refresh. Cancel anytime.</p></div>
+    <div class="tier"><h3 style="margin:0">Google profile tune-up</h3><div class="price">$150 <small>once</small></div><p>Fix categories, services, hours and photos on their Google Business Profile, and link it to the new site.</p></div>
+    <div class="tier"><h3 style="margin:0">Review engine</h3><div class="price">$99 <small>/mo</small></div><p>A simple follow-up text or email after each job asking happy customers for a Google review.</p></div>
+  </div>
+  <p><b>Risk reversal:</b> they pay nothing until they've seen the preview and asked for changes. Collect the $497 when they say "put it live", before you connect the domain.</p>
+  <p><b>Price floor:</b> don't drop below $297 to close. Offer to remove a feature instead of cutting the price. The monthly fee is where the business compounds: 20 clients at $49 is $980 a month before you send another message.</p>
+</section>
+
+<section id="setup">
+  <div class="eyebrow">03 · $0 setup (one evening)</div>
+  <h2>What to set up before day one</h2>
+  <ul class="check">
+    <li><b>Name and email.</b> Pick a plain local name, like "Columbus Site Co." A free Gmail address works to start.</li>
+    <li><b>Phone.</b> A free Google Voice number (US) keeps your personal number private.</li>
+    <li><b>Hosting.</b> Make a free Netlify account. Previews and client sites both live there on the free tier.</li>
+    <li><b>Payments.</b> Make a free Stripe account. Create one Payment Link for $497 and one subscription link for $49/mo. Stripe charges only a percentage when you're paid.</li>
+    <li><b>Config.</b> Fill in <code>agency.json</code> with your name, email, phone, mailing address and prices. US law requires a real postal address in commercial emails, and a PO box or virtual mailbox is fine.</li>
+  </ul>
+</section>
+
+<section id="leads">
+  <div class="eyebrow">04 · Finding leads</div>
+  <h2>Google Maps is your lead database</h2>
+  <p>Search Maps for <code>roofer near [city]</code>, <code>barber shop [neighbourhood]</code> and similar. Open each result and note anyone with <b>no website button</b>, or whose website is a Facebook page, Linktree or free-builder page. Those are your best leads. Prioritise businesses with 10 or more reviews: they're real, busy and care about their reputation.</p>
+  <p>Put them in a spreadsheet with these columns and save it as CSV. Column names are flexible, so a Maps export from a lead tool also works.</p>
+  <pre><code>name, category, city, phone, email, website, rating, reviews, owner, address, hours,
+review1, review1_author, review2, review2_author, review3, review3_author</code></pre>
+  <p>Copy two or three of their best real Google reviews into the review columns. They make the preview feel like their site, which is the whole point. Aim for <b>40–60 leads a day</b> while you build the habit. With practice this takes under an hour.</p>
+  <h3>Best niches to start with</h3>
+  <p>Roofing, HVAC, plumbing, electrical and landscaping, because one new customer pays for the site many times over. Barbers and cleaners say yes faster but pay less. The lead scorer already weights for this.</p>
+</section>
+
+<section id="machine">
+  <div class="eyebrow">05 · Running the machine</div>
+  <h2>From spreadsheet to sent emails</h2>
+  <h3>1. Rank leads and build every asset</h3>
+  <pre><code>python3 -m agency.pipeline leads/today.csv --top 30 --mockups</code></pre>
+  <p>This scores every lead from 0 to 100 and sorts them into tiers A, B and C. For each lead it builds:</p>
+  <ul class="check">
+    <li><b>A preview website</b> in <code>output/site/&lt;business&gt;/</code>.</li>
+    <li><b>A personal 3D pitch page</b> in <code>output/site/pitch/&lt;business&gt;/</code>. Their site runs live inside a 3D laptop and phone that tilt with the mouse and settle as they scroll, followed by a plain before-and-after of what their customers see, what's included, and the price. This is the link every message points to.</li>
+    <li><b>A 3D mockup image</b> in <code>output/mockups/</code>, for DMs, texts after they've given you their number, and walk-ins.</li>
+    <li><b>A call script and a DM</b> in <code>output/outreach.md</code>, and the email sequence in <code>output/campaign.json</code>.</li>
+  </ul>
+  <h3>2. Put the sites online</h3>
+  <p>Drag the <code>output/site</code> folder onto <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>. Put the URL you get in <code>agency.json</code> as <code>preview_base_url</code> and run step 1 again so every link is correct. Previews and pitch pages carry a "not affiliated" note and a <code>noindex</code> tag, so they never pose as the business or show up in search.</p>
+  <h3>3. Load the email engine and check the drafts</h3>
+  <pre><code>python3 -m agency.mailer load output/campaign.json
+python3 -m agency.mailer run</code></pre>
+  <p>Without <code>--send</code>, nothing leaves your computer. Drafts are written to <code>output/outbox/</code> so you can read them first. Loading the same lead twice never enrols it twice, and anyone who opted out is never loaded again.</p>
+  <h3>4. Connect your mailbox and go live</h3>
+  <p>Turn on 2-step verification in your Google account and create an <b>app password</b>. Then set these in your terminal. Your password never goes in a file:</p>
+  <pre><code>export SMTP_HOST=smtp.gmail.com SMTP_PORT=587 IMAP_HOST=imap.gmail.com
+export SMTP_USER=you@gmail.com SMTP_PASS='your-app-password'
+python3 -m agency.mailer run --send</code></pre>
+  <p>The engine sends only on weekdays between 8am and 5pm in your timezone, with a gap of 45–140 seconds between emails. It stops at your daily cap (30 by default) and sends due follow-ups before new leads. Follow-ups go out on day 3, day 7 and day 14 as replies in the same email thread. Change the cap, hours and timezone under <code>mail</code> in <code>agency.json</code>.</p>
+  <h3>5. Check for replies every morning</h3>
+  <pre><code>python3 -m agency.mailer sync
+python3 -m agency.mailer status</code></pre>
+  <p><code>sync</code> reads your inbox. Anyone who replied is taken out of the sequence and listed so you can answer them that day. An "unsubscribe" or "not interested" reply, or a bounced address, goes on a permanent do-not-contact list. <code>status</code> shows your pipeline, reply rate and win rate. Record outcomes with <code>python3 -m agency.mailer mark owner@business.com won</code>.</p>
+  <div class="note"><b>Deliverability.</b> Plain text with one link reaches inboxes; heavy HTML and images in cold email land in spam. That's why the 3D presentation lives on the pitch page and not in the email. Start a new Gmail address at about 15 a day for the first week, then raise the cap slowly. Once you have income, send from a proper business domain.</div>
+  <h3>6. When someone says yes, build the live site</h3>
+  <pre><code>python3 -m agency.site clients/their-business.json</code></pre>
+  <p>This produces the clean version, with no banner and search indexing on, in <code>output/live/</code>. Edit the JSON with their real details, extra service areas, years in business and any wording changes they asked for.</p>
+</section>
+
+<section id="outreach">
+  <div class="eyebrow">06 · Outreach rules</div>
+  <h2>Volume, personalisation, and staying legal</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Channel</th><th>Use it for</th><th>Rules</th></tr></thead>
+    <tbody>
+      <tr><td><b>Phone call</b></td><td>Tier A leads. Usually the highest reply rate.</td><td>Call the business line during working hours. Ask permission to send the link.</td></tr>
+      <tr><td><b>Email</b></td><td>Every lead with an email address. The engine handles this.</td><td>Use your real name and postal address, honour opt-outs at once, and use no deceptive subject lines (CAN-SPAM). The engine adds the address and opt-out line, and keeps the opt-out list permanently.</td></tr>
+      <tr><td><b>Facebook / Instagram DM</b></td><td>Businesses that live on social media.</td><td>Send one message and one follow-up at most.</td></tr>
+      <tr><td><b>Walk-in</b></td><td>Barbers, salons, shops, auto repair.</td><td>Show the preview on your phone. It converts very well.</td></tr>
+      <tr><td><b>Cold text (SMS)</b></td><td>Avoid.</td><td>Unsolicited marketing texts can break US TCPA rules, with steep fines. Text only after they've given you their number.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Follow-ups do much of the work. The outreach pack gives you day 3, day 7 and day 14 messages. Log every touch in <code>tracker.csv</code>.</p>
+  <div class="note"><b>Outside the US?</b> Cold-email law is stricter in the EU, UK and Canada. Check the local rules, and lean on calls and walk-ins there.</div>
+</section>
+
+<section id="close">
+  <div class="eyebrow">07 · Closing</div>
+  <h2>Objections you will hear</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>They say</th><th>You say</th></tr></thead>
+    <tbody>
+      <tr><td>"I get enough work from word of mouth."</td><td>"That's great, it means people like you. When a neighbour passes your name on, most people Google you before they call. This makes sure they find something that matches your reputation."</td></tr>
+      <tr><td>"I have a Facebook page."</td><td>"Keep it. Facebook doesn't show up well when someone searches 'roofer near me', and lots of people don't use it. The site links to your page."</td></tr>
+      <tr><td>"Too expensive."</td><td>"What's one average job worth to you? If the site brings in one extra customer this year, it's paid for. And you've already seen exactly what you get."</td></tr>
+      <tr><td>"My nephew is building me one."</td><td>"No problem. If it doesn't happen, the preview's here. Can I check back in a month?"</td></tr>
+      <tr><td>"Let me think about it."</td><td>"Sure. What would you want changed on it? I'll update the preview so you can look at the final version."</td></tr>
+    </tbody>
+  </table></div>
+  <p>When they say yes, send the $497 Stripe link in the same conversation, then ask for their logo (optional), photos of real jobs and any wording changes.</p>
+</section>
+
+<section id="deliver">
+  <div class="eyebrow">08 · Delivery (under 2 hours per client)</div>
+  <h2>Launch checklist</h2>
+  <ul class="check">
+    <li>Payment received.</li>
+    <li>Domain: the client buys it in their own name (about $12 a year on Cloudflare or Namecheap). They keep ownership, which builds trust.</li>
+    <li>Edit <code>clients/name.json</code> with their real photos, service areas and wording, then run the live build.</li>
+    <li>Deploy to a new Netlify site, connect the domain and confirm HTTPS.</li>
+    <li>Turn on Netlify form notifications to the owner's email and send one test quote request.</li>
+    <li>Add the website link to their Google Business Profile.</li>
+    <li>Submit the site to Google Search Console.</li>
+    <li>Start the $49/mo subscription, and ask for a testimonial and two referrals.</li>
+  </ul>
+</section>
+
+<section id="math">
+  <div class="eyebrow">09 · Revenue math</div>
+  <h2>Set your own assumptions</h2>
+  <p>Move the sliders to match your numbers. The starting values are cautious guesses, not measured results.</p>
+  <div class="calc" id="calc">
+    <div class="inputs">
+      <label for="c-per-day"><div class="row">Owners contacted per day <span class="v" id="v-per-day"></span></div><input id="c-per-day" type="range" min="10" max="100" step="5" value="30"></label>
+      <label for="c-days"><div class="row">Working days per month <span class="v" id="v-days"></span></div><input id="c-days" type="range" min="10" max="26" step="1" value="20"></label>
+      <label for="c-reply"><div class="row">Interested reply rate <span class="v" id="v-reply"></span></div><input id="c-reply" type="range" min="1" max="15" step="0.5" value="4"></label>
+      <label for="c-close"><div class="row">Close rate of interested <span class="v" id="v-close"></span></div><input id="c-close" type="range" min="5" max="50" step="5" value="20"></label>
+      <label for="c-setup"><div class="row">Setup price <span class="v" id="v-setup"></span></div><input id="c-setup" type="range" min="197" max="1497" step="50" value="497"></label>
+      <label for="c-monthly"><div class="row">Monthly price <span class="v" id="v-monthly"></span></div><input id="c-monthly" type="range" min="0" max="149" step="10" value="49"></label>
+    </div>
+    <div class="out" aria-live="polite">
+      <div><strong id="o-contacts">–</strong><span>contacts / month</span></div>
+      <div><strong id="o-clients">–</strong><span>new clients / month</span></div>
+      <div class="hl"><strong id="o-month1">–</strong><span>month 1 revenue</span></div>
+      <div class="hl"><strong id="o-month6">–</strong><span>month 6 revenue (with recurring)</span></div>
+    </div>
+    <p class="fine">Month 6 assumes the same pace each month and that every client keeps the monthly plan. In reality some will cancel. Track your real rates in tracker.csv.</p>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="eyebrow">10 · 14-day plan</div>
+  <h2>From zero to your first paying client</h2>
+  <div class="day"><b>Day 1</b><p>Set up everything in section 03. Fill in <code>agency.json</code>. Pick one niche and one city.</p></div>
+  <div class="day"><b>Day 2</b><p>Collect 50 leads from Maps. Run the pipeline with <code>--mockups</code>. Put <code>output/site</code> on Netlify and run it again with the real URL. Load the campaign and read the dry-run drafts.</p></div>
+  <div class="day"><b>Day 3</b><p>Run <code>mailer run --send</code> once an hour during the day, or set it on a schedule. Call your top 15 Tier A leads and send them their pitch page while you're on the phone.</p></div>
+  <div class="day"><b>Day 4–5</b><p>Collect 40 new leads a day and contact them. Visit 5 walk-in businesses with previews on your phone.</p></div>
+  <div class="day"><b>Day 6</b><p>Follow-ups start going out automatically. Run <code>mailer sync</code> every morning and answer every reply that day. Check <code>mailer status</code>, and change the email's first line if nobody is responding.</p></div>
+  <div class="day"><b>Day 7–10</b><p>Keep the daily rhythm: 40 new contacts plus follow-ups. Update previews quickly for anyone who asks for changes, since a fast change often closes the deal.</p></div>
+  <div class="day"><b>Day 11–14</b><p>Close and deliver. Ask each new client for a testimonial and two names. Put the testimonial in your outreach emails.</p></div>
+  <p style="margin-top:16px">If you've contacted about 400 owners and have no interested replies, the problem is the message or the niche, not the model. Change one thing at a time.</p>
+</section>
+
+<section id="next">
+  <div class="eyebrow">11 · After client #5</div>
+  <h2>Where the money goes</h2>
+  <p>Use the first income to buy a cheap domain for your agency and put a one-page site with your client sites on it. Then consider a paid lead tool to save time finding leads. Pay a part-timer to collect leads once you're closing reliably.</p>
+  <p>The prop-firm trading engine is still in <code>propfirm-system/</code>. The rule from earlier still applies: don't pay for a challenge until a strategy beats the random-entry baseline on real data. The engine's first run on simulated data didn't pass that test.</p>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const ids = ["per-day","days","reply","close","setup","monthly"];
+  const fmt = n => "$" + Math.round(n).toLocaleString("en-US");
+  function calc(){
+    const v = Object.fromEntries(ids.map(k => [k, parseFloat($("c-"+k).value)]));
+    $("v-per-day").textContent = v["per-day"];
+    $("v-days").textContent = v.days;
+    $("v-reply").textContent = v.reply + "%";
+    $("v-close").textContent = v.close + "%";
+    $("v-setup").textContent = fmt(v.setup);
+    $("v-monthly").textContent = fmt(v.monthly);
+    const contacts = v["per-day"] * v.days;
+    const clients = contacts * v.reply/100 * v.close/100;
+    const m1 = clients * v.setup;
+    // month 6: setup from new clients that month + monthly from all clients signed in months 1-5
+    const m6 = clients * v.setup + clients * 5 * v.monthly;
+    $("o-contacts").textContent = contacts.toLocaleString("en-US");
+    $("o-clients").textContent = clients.toFixed(1);
+    $("o-month1").textContent = fmt(m1);
+    $("o-month6").textContent = fmt(m6);
+  }
+  ids.forEach(k => $("c-"+k).addEventListener("input", calc));
+  calc();
+})();
+</script>

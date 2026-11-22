@@ -1,0 +1,6 @@
+name,category,city,phone,email,website,rating,reviews,owner,address,hours,review1,review1_author,review2,review2_author,review3,review3_author
+Summit Ridge Roofing (SAMPLE),roofing,Columbus,(614) 555-0142,owner@example.com,,4.9,63,Mike Daniels,Columbus OH,Mon–Sat 7am–6pm,"They replaced our whole roof in a day and left the yard cleaner than they found it.",Jenna R.,"Honest inspection: told us we only needed a repair, not a new roof.",Carlos M.,"Showed up after the storm the same afternoon. Highly recommend.",Priya S.
+Brightside Cleaning Co (SAMPLE),cleaning,Columbus,(614) 555-0199,,https://facebook.com/brightside,4.8,27,Ana Lopez,,,"Best cleaners we've ever had. Reliable every two weeks.",Tom K.,,,,
+Fade Factory (SAMPLE),barber,Columbus,(614) 555-0110,fadefactory@example.com,,4.7,112,,,,"Cleanest fade in the city, no wait on a Tuesday.",Marcus D.,,,,
+Precision Auto Care (SAMPLE),mechanic,Columbus,(614) 555-0173,,https://precisionauto-example.com,4.4,9,,,,,,,,,
+GreenEdge Lawn (SAMPLE),landscaping,Columbus,(614) 555-0155,greenedge@example.com,https://greenedge.business.site,4.9,18,Dave Hill,,,"Yard looks amazing every week.",Linda W.,,,,

@@ -1,0 +1,10 @@
+{
+  "name": "YOUR AGENCY NAME",
+  "owner": "Your Name",
+  "email": "you@example.com",
+  "phone": "(555) 000-0000",
+  "address": "Your mailing address (required in cold emails by US law)",
+  "setup_price": 497,
+  "monthly_price": 49,
+  "preview_base_url": "https://YOUR-PREVIEW-SITE.netlify.app"
+}
