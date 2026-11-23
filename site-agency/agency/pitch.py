@@ -10,7 +10,7 @@ import html
 from pathlib import Path
 
 from .leads import site_status
-from .site import slugify, tel
+from .site import slugify, tel, mailto
 from . import trades
 
 E = html.escape
@@ -19,7 +19,7 @@ E = html.escape
 def build_pitch(lead: dict, agency: dict) -> str:
     t = trades.get(lead.get("trade", ""))
     name = lead["name"]
-    slug = slugify(name)
+    slug = lead.get("slug") or slugify(name)
     first = (lead.get("owner") or "").split(" ")[0]
     city = lead.get("city") or "your area"
     accent = t["accent"]
@@ -195,7 +195,7 @@ footer{{padding:48px 0;color:var(--muted);font-size:13px;border-top:1px solid va
     <div class="n">${agency['setup_price']} <small>one time</small></div>
     <div style="color:var(--muted)">then ${agency['monthly_price']}/mo for hosting, changes and support. Cancel anytime.</div>
     <ul><li>Everything you see in this preview</li><li>Your photos, logo and wording</li><li>Domain and email setup help</li><li>You pay only after you approve it</li></ul>
-    {f'<a class="btn primary" href="{E(pay)}" target="_blank" rel="noopener">Approve &amp; go live</a>' if pay else f'<a class="btn primary" href="mailto:{E(agency["email"])}?subject={E("Yes, put " + name + " live")}">Yes, put it live</a>'}
+    {f'<a class="btn primary" href="{E(pay)}" target="_blank" rel="noopener">Approve &amp; go live</a>' if pay else f'<a class="btn primary" href="{mailto(agency["email"], "Yes, put " + name + " live")}">Yes, put it live</a>'}
   </div>
 </div></section>
 
@@ -224,7 +224,7 @@ footer{{padding:48px 0;color:var(--muted);font-size:13px;border-top:1px solid va
 
 
 def write_pitch(lead: dict, agency: dict, out_dir: Path) -> Path:
-    d = out_dir / "pitch" / slugify(lead["name"])
+    d = out_dir / "pitch" / (lead.get("slug") or slugify(lead["name"]))
     d.mkdir(parents=True, exist_ok=True)
     p = d / "index.html"
     p.write_text(build_pitch(lead, agency), encoding="utf-8")

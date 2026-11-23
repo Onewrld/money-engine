@@ -65,11 +65,22 @@ def main():
     picked = [l for l in sorted(leads, key=lambda x: -x["score"])
               if order.index(l["tier"]) <= order.index(a.min_tier)][: a.top]
 
+    used = set()
+    for l in picked:  # two businesses with the same name must never overwrite each other
+        cand = slugify(l["name"])
+        if cand in used:
+            cand = slugify(f"{l['name']} {l.get('city', '')}")
+        base_slug, k = cand, 2
+        while cand in used:
+            cand, k = f"{base_slug}-{k}", k + 1
+        used.add(cand)
+        l["slug"] = cand
+
     md = [f"# Outreach pack: {len(picked)} leads\n",
           "Emails are sent by the mailer (`python3 -m agency.mailer`). Use this file for calls, DMs and walk-ins.\n"]
     rows, campaign = [], []
     for n, l in enumerate(picked, 1):
-        slug = slugify(l["name"])
+        slug = l["slug"]
         write_site(l, agency, site_dir, preview=True)
         write_pitch(l, agency, site_dir)
         url = f"{base}/pitch/{slug}/"
@@ -95,7 +106,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["rank"])
         w.writeheader(); w.writerows(rows)
     if a.mockups:
-        render_mockups(site_dir, [slugify(l["name"]) for l in picked], out / "mockups")
+        render_mockups(site_dir, [l["slug"] for l in picked], out / "mockups")
 
     with_email = sum(1 for c in campaign if c["email"])
     print(f"{len(leads)} leads scored, {len(picked)} selected ({with_email} with email, {len(picked)-with_email} call/DM)")

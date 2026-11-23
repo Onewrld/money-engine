@@ -16,6 +16,16 @@ from . import trades
 E = html.escape
 
 
+def jsonld(obj) -> str:
+    """JSON safe to embed in <script>: no '</script>' breakout, no HTML entities."""
+    return json.dumps(obj).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
+def mailto(addr: str, subject: str) -> str:
+    from urllib.parse import quote
+    return E(f"mailto:{addr}?subject={quote(subject)}")
+
+
 def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -86,7 +96,7 @@ def build_site(biz: dict, agency: dict, preview: bool = True) -> str:
         robots = '<meta name="robots" content="noindex,nofollow">'
         banner = (f'<div class="preview-bar">Free preview made for <b>{E(name)}</b> by {E(agency["name"])}. '
                   f'This page isn\'t live and isn\'t affiliated with the business. '
-                  f'<a href="mailto:{E(agency["email"])}?subject={E("Website preview for " + name)}">Make it yours →</a></div>')
+                  f'<a href="{mailto(agency["email"], "Website preview for " + name)}">Make it yours →</a></div>')
 
     call_btn = (f'<a class="btn primary" href="tel:{phone_href}">Call {E(phone)}</a>' if phone_href
                 else '<a class="btn primary" href="#quote">Get a free quote</a>')
@@ -102,8 +112,8 @@ def build_site(biz: dict, agency: dict, preview: bool = True) -> str:
 {robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{json.dumps(ld)}</script>
-<script type="application/ld+json">{json.dumps(faq_ld)}</script>
+<script type="application/ld+json">{jsonld(ld)}</script>
+<script type="application/ld+json">{jsonld(faq_ld)}</script>
 <style>
 :root{{--accent:{accent};--deep:{deep};--ink:#16181d;--muted:#5b6170;--line:#e6e4df;--paper:#faf9f6;--card:#fff}}
 *{{box-sizing:border-box;margin:0}}
@@ -203,7 +213,7 @@ footer b{{color:#fff}}
 {banner}
 <header class="top"><div class="wrap">
  <a class="logo" href="#"><i>{E(name[:1].upper())}</i>{E(name)}</a>
- <nav><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#quote">Free quote</a></nav>
+ <nav><a href="#services">Services</a>{'<a href="#reviews">Reviews</a>' if rev_html else ''}<a href="#faq">FAQ</a><a href="#quote">Free quote</a></nav>
  {f'<a class="btn primary sm" href="tel:{phone_href}">{E(phone)}</a>' if phone_href else ''}
 </div></header>
 
@@ -283,7 +293,7 @@ footer b{{color:#fff}}
 
 
 def write_site(biz: dict, agency: dict, out_dir: Path, preview: bool = True) -> Path:
-    d = out_dir / slugify(biz["name"])
+    d = out_dir / (biz.get("slug") or slugify(biz["name"]))
     d.mkdir(parents=True, exist_ok=True)
     p = d / "index.html"
     p.write_text(build_site(biz, agency, preview=preview), encoding="utf-8")

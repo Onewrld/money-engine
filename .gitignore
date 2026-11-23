@@ -2,3 +2,4 @@ output/
 __pycache__/
 crm.db
 .env
+node_modules/

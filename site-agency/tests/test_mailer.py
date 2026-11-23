@@ -24,7 +24,11 @@ class MailerTest(unittest.TestCase):
         self.old = os.getcwd(); self.tmp = tempfile.mkdtemp(); os.chdir(self.tmp)
         a = json.loads((ROOT / "agency.json").read_text()); a["mail"] = {"daily_cap": 2}
         Path("agency.json").write_text(json.dumps(a))
-        Path("c.json").write_text((ROOT / "output/campaign.json").read_text())
+        import subprocess
+        subprocess.run([sys.executable, "-m", "agency.pipeline", str(ROOT / "leads/sample_leads.csv"), "--min-tier", "C",
+                        "--agency", str(ROOT / "agency.json"), "--out", str(Path(self.tmp) / "gen")],
+                       cwd=ROOT, check=True, capture_output=True)
+        Path("c.json").write_text((Path(self.tmp) / "gen/campaign.json").read_text())
         mailer.cmd_load("c.json")
 
     def tearDown(self):

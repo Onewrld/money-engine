@@ -21,6 +21,12 @@ ALIASES = {"business": "name", "business_name": "name", "title": "name", "catego
            "url": "website", "location": "city", "town": "city"}
 
 
+def _num(v) -> float:
+    """'1,204' -> 1204, '4.8 stars' -> 4.8, 'n/a' / '' -> 0."""
+    m = re.search(r"\d[\d,]*\.?\d*", str(v or ""))
+    return float(m.group().replace(",", "")) if m else 0.0
+
+
 def read_leads(path: str) -> list[dict]:
     with open(path, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
@@ -32,8 +38,8 @@ def read_leads(path: str) -> list[dict]:
             d[ALIASES.get(k, k)] = (v or "").strip()
         if not d.get("name"):
             continue
-        d["rating"] = float(d.get("rating") or 0)
-        d["review_count"] = int(float(d.get("review_count") or 0))
+        d["rating"] = min(5.0, max(0.0, _num(d.get("rating"))))
+        d["review_count"] = int(_num(d.get("review_count")))
         d["reviews"] = [{"text": d[k], "author": d.get(k + "_author") or "Google review", "stars": 5}
                         for k in ("review1", "review2", "review3") if d.get(k)]
         out.append(d)
