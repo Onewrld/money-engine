@@ -58,6 +58,8 @@ def main():
     site_dir.mkdir(parents=True, exist_ok=True)
 
     leads = read_leads(a.csv)
+    mpath = Path(a.csv).with_suffix(".market.json")
+    market = json.loads(mpath.read_text())["trades"] if mpath.exists() else None
     for l in leads:
         l["score"], l["why"] = score(l)
         l["tier"] = tier(l["score"])
@@ -84,7 +86,7 @@ def main():
         write_site(l, agency, site_dir, preview=True)
         write_pitch(l, agency, site_dir)
         url = f"{base}/pitch/{slug}/"
-        o = outreach(l, agency, url)
+        o = outreach(l, agency, url, market)
         campaign.append({"name": l["name"], "email": l.get("email", ""), "tier": l["tier"], "score": l["score"],
                          "pitch_url": url, "subject": o["email_subject"], "body": o["email"],
                          "followups": o["followups"]})

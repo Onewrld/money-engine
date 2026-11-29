@@ -87,39 +87,21 @@ def tier(s: int) -> str:
     return "A" if s >= 75 else "B" if s >= 55 else "C"
 
 
-def outreach(lead: dict, agency: dict, preview_url: str) -> dict:
-    name = lead["name"]
-    first = (lead.get("owner") or "").split(" ")[0] or "there"
-    rc, rt = lead["review_count"], lead["rating"]
-    st = site_status(lead.get("website", ""))
-    hook = (f"you've got {rc} Google reviews at {rt}★, which is better than most of your competitors, "
-            if rc >= 8 and rt >= 4.3 else "")
-    pain = {"none": "but when people search for you there's no website to land on, so a lot of them call whoever has one",
-            "weak": "but your main link goes to a social or basic page, and that loses people who want to see services and prices fast",
-            "has_site": "and I had some ideas to get more calls from your current site on mobile"}[st]
-    sig = (f"{agency['owner']}\n{agency['name']} · {agency['phone']}\n{agency['address']}\n"
-           f"Not interested? Reply \"unsubscribe\" and you won't hear from me again.")
-    email_subject = f"I made {name} a website (free preview)"
-    email = (f"Hi {first},\n\nI came across {name} on Google Maps. {hook.capitalize() if hook else ''}{pain}.\n\n"
-             f"So I went ahead and built you a website preview, no strings attached:\n{preview_url}\n\n"
-             f"It has click-to-call, a quote form and your reviews, and it's set up to show up in local search. "
-             f"If you like it, I can have it live on your own domain this week for ${agency['setup_price']} "
-             f"(${agency['monthly_price']}/mo covers hosting, updates and changes). If not, no worries, just ignore this.\n\n"
-             f"Want me to put it live?\n\n{sig}")
-    dm = (f"Hey! Love the work you're doing at {name}. I noticed you don't have a proper website yet, so I built "
-          f"you a free preview: {preview_url}. If you want it live, I can set it up this week. "
-          f"No pressure either way.")
-    call = (f"\"Hi, is this the owner of {name}? My name's {agency['owner'].split(' ')[0]}. I'm local and build websites for "
-            f"{lead.get('trade') or 'service'} businesses. I actually already built one for you as a free preview. "
-            f"Could I text or email you the link so you can take a look? It takes 30 seconds.\"\n"
-            f"  Yes → get their email or mobile, send the link while you're on the phone, and ask what they'd change.\n"
-            f"  'Not interested' → \"Totally fair. Can I send it anyway? If it's not for you, you can just delete it.\"\n"
-            f"  'How much?' → \"${agency['setup_price']} to launch and ${agency['monthly_price']} a month, and you can cancel anytime. "
-            f"You only pay once you've seen it and you're happy with it.\"")
-    followups = [
-        ("Day 3", f"Hi {first}, just bumping this in case it got buried: {preview_url}. Happy to change colors, photos or wording."),
-        ("Day 7", f"Hi {first}, I'll keep the preview for {name} up until Friday, then take it down. "
-                  f"Let me know if you want it live: {preview_url}"),
-        ("Day 14", f"Last note from me, {first}. If the timing's ever right for a website, reply here and I'll set it up. Thanks!"),
-    ]
-    return {"email_subject": email_subject, "email": email, "dm": dm, "call": call, "followups": followups}
+def outreach(lead: dict, agency: dict, preview_url: str, market: dict | None = None) -> dict:
+    """All copy comes from agency.voice, which keeps it specific, true and human-sounding."""
+    from . import voice
+    from .trades import TRADES, get
+    lead = dict(lead)
+    lead["trade_key"] = next((k for k, v in TRADES.items() if v is get(lead.get("trade", ""))), lead.get("trade", ""))
+    subject, body = voice.email(lead, agency, preview_url, market)
+    me = agency["owner"].split(" ")[0]
+    sn = voice.short_name(lead["name"])
+    call = (f"\"Hi, is this the owner of {sn}? This is {me}, I'm local. I build websites for "
+            f"{voice.PLURAL.get(lead['trade_key'], 'local businesses')} and I actually already made one for you. "
+            f"Could I text or email you the link? Takes thirty seconds to look at.\"\n"
+            f"  Yes: get their email or mobile, send it while you're on the phone, ask what they'd change.\n"
+            f"  'Not interested': \"Totally fair. Mind if I send it anyway? If it's not for you, just delete it.\"\n"
+            f"  'How much?': \"${agency['setup_price']} to set up, ${agency['monthly_price']} a month, cancel anytime. "
+            f"You only pay once you're happy with it.\"")
+    return {"email_subject": subject, "email": body, "dm": voice.dm(lead, preview_url), "call": call,
+            "followups": voice.followups(lead, agency, preview_url)}

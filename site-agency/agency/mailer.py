@@ -114,8 +114,8 @@ def cmd_load(path: str):
 
 # ---------------------------------------------------------------- compose
 def signature(a) -> str:
-    return (f"\n\n{a['owner']}\n{a['name']} · {a['phone']}\n{a['address']}\n"
-            f"Not interested? Reply \"unsubscribe\" and you won't hear from me again.")
+    from .voice import signature as sig
+    return "\n\n--\n" + sig(a)
 
 
 def compose(lead, a, step: int) -> EmailMessage:

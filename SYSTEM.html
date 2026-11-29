@@ -1,0 +1,313 @@
+<title>Agency Operating System</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column with a sticky contents rail; dense reference tables scroll inside their own containers. */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --fg:#13161D; --muted:#5B6372; --line:#DFE3EA;
+  --accent:#2453C9; --accent-soft:#E6ECFB; --good:#127254; --good-soft:#E2F4EC; --warn:#A35B00; --warn-soft:#FBEFDC;
+  --bad:#B42318; --bad-soft:#FBE7E5; --code-bg:#0F1320; --code-fg:#DCE3F5;
+  --display:"Space Grotesk", "Inter", system-ui, sans-serif; --body:"Inter", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161A23; --fg:#E7EAF1; --muted:#9AA3B5; --line:#272D3A; --accent:#86A7FF; --accent-soft:#1B2540;
+  --good:#4CC79B; --good-soft:#12271F; --warn:#F0B45A; --warn-soft:#2B2213; --bad:#FF8A80; --bad-soft:#2E1614; --code-bg:#0A0D14; --code-fg:#DCE3F5; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161A23; --fg:#E7EAF1; --muted:#9AA3B5; --line:#272D3A; --accent:#86A7FF; --accent-soft:#1B2540;
+  --good:#4CC79B; --good-soft:#12271F; --warn:#F0B45A; --warn-soft:#2B2213; --bad:#FF8A80; --bad-soft:#2E1614; --code-bg:#0A0D14; --code-fg:#DCE3F5; color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.65 var(--body);margin:0}
+.shell{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 96px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:52px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav.toc b{display:block;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:4px 0}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+main{min-width:0;max-width:880px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.02em}
+h2{font-size:clamp(23px,2.8vw,30px);margin-bottom:12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:24px 0 8px}
+p{margin:0 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:700px;margin-top:14px}
+section{padding-top:56px;scroll-margin-top:20px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:8px}
+.goal{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.goal code{font-size:14px}
+code{font-family:var(--mono);font-size:.88em;background:var(--accent-soft);padding:1px 6px;border-radius:5px}
+pre{background:var(--code-bg);color:var(--code-fg);font:13px/1.6 var(--mono);padding:16px 18px;border-radius:10px;overflow-x:auto;margin:0 0 14px}
+pre code{background:none;padding:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:720px}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.done{background:var(--good-soft);color:var(--good)} .now{background:var(--accent-soft);color:var(--accent)}
+.next{background:var(--warn-soft);color:var(--warn)} .you{background:var(--bad-soft);color:var(--bad)}
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-x:auto}
+.flow pre.mermaid{background:none;color:inherit;margin:0;padding:0;min-width:640px}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+ul{margin:0 0 12px;padding-left:20px} li{margin:4px 0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.box h3{margin-top:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:26px 72px}
+  nav.toc{position:static;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);margin-bottom:6px}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+  .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="shell">
+<nav class="toc" aria-label="Contents"><b>System</b><ol>
+  <li><a href="#goal">Objective</a></li><li><a href="#map">System map</a></li><li><a href="#market">1 Market choice</a></li>
+  <li><a href="#score">2 Lead score</a></li><li><a href="#research">3 Research</a></li><li><a href="#build">4 Build</a></li>
+  <li><a href="#outreach">5 Outreach</a></li><li><a href="#replies">6 Replies</a></li><li><a href="#money">7 Money</a></li>
+  <li><a href="#delivery">8 Delivery</a></li><li><a href="#retention">9 Retention</a></li><li><a href="#learning">10 Learning</a></li>
+  <li><a href="#orchestration">Orchestration</a></li><li><a href="#tools">Tools used</a></li><li><a href="#risks">Risk register</a></li>
+  <li><a href="#you">What only you can do</a></li><li><a href="#status">Build status</a></li>
+</ol></nav>
+
+<main>
+<header>
+  <div class="eyebrow">Money Engine · operating design</div>
+  <h1>How the agency runs itself, and why each part exists</h1>
+  <p class="lede">Every stage below has a decision rule, the reasoning behind it, the number that proves whether it works, and a guard for when it fails. If a part can't justify itself on those four points, it isn't in the system.</p>
+  <div class="goal"><b>Objective.</b> Maximise recurring monthly profit per hour of your time, under three hard constraints: stay within the law, never misrepresent anyone, and never risk the sending account.
+  <pre style="margin:12px 0 0"><code>monthly profit = new_clients × setup_fee + active_clients × monthly_fee − tools
+new_clients    = emails_delivered × reply_rate × close_rate
+active_clients = previous_active × (1 − churn) + new_clients</code></pre>
+  <p style="margin:10px 0 0;color:var(--muted);font-size:14px">The monthly fee is the compounding term, so retention matters as much as new sales. Every stage maps to one factor in these three lines.</p></div>
+</header>
+
+<section id="map">
+  <div class="eyebrow">System map</div>
+  <h2>Ten stages, one loop</h2>
+  <div class="flow"><pre class="mermaid">
+flowchart LR
+  A[1 Market choice] --> B[2 Lead score]
+  B --> C[3 Research dossier]
+  C --> D[4 Build preview + 3D pitch]
+  D --> E[5 Outreach sequence]
+  E --> F[6 Reply handling]
+  F -->|yes| G[7 Payment to your Stripe]
+  G --> H[8 Delivery]
+  H --> I[9 Retention check-ins]
+  I -->|upsell / referral| B
+  F -->|data| J[10 Learning]
+  E -->|data| J
+  J -->|reweights| A
+  J -->|reweights| E
+  </pre></div>
+</section>
+
+<section id="market">
+  <div class="eyebrow">Stage 1</div>
+  <h2>Market choice: where to fish</h2>
+  <p><b>Rule.</b> Rank every (city, trade) pair by expected value, and work the top cells first.</p>
+  <pre><code>cell_value = job_value_weight × gap_share × reachable_share × volume_factor
+gap_share       = (no website + social-page only) / listed businesses   ← measured from OpenStreetMap
+reachable_share = listings with an email or phone / listed               ← measured
+job_value_weight: roofing, HVAC, electrical, plumbing = 1.0 · landscaping, auto = 0.8 · cleaning, barber = 0.6
+volume_factor   = min(1, listed / 30)   ← below 30 listings the cell runs dry fast</code></pre>
+  <p><b>Why.</b> A roofer pays the same $497 as a barber, but one extra roofing job is worth thousands to the owner, so the yes comes easier and churn is lower. Gap share is the size of the opportunity. Reachability decides whether you can even contact them.</p>
+  <p><b>Measured by</b> reply rate and close rate per cell. <b>Guard:</b> a cell with 150 emails sent and zero interested replies is retired automatically.</p>
+</section>
+
+<section id="score">
+  <div class="eyebrow">Stage 2</div>
+  <h2>Lead score: who to contact first</h2>
+  <p><b>Rule.</b> Score is an estimate of chance of buying × value as a client, from 0 to 100.</p>
+  <div class="tbl"><table><thead><tr><th>Signal</th><th>Points</th><th>Logic</th></tr></thead><tbody>
+    <tr><td>No website</td><td>45</td><td>The pain is largest and easiest to see. They're the clearest buyers.</td></tr>
+    <tr><td>Social page only</td><td>32</td><td>They already want to be online, which shows intent, but they're underserved.</td></tr>
+    <tr><td>20+ reviews at 4.5★</td><td>25</td><td>Established, busy and cares about reputation. They have cash and something to show off.</td></tr>
+    <tr><td>High-ticket trade</td><td>15</td><td>One extra job pays for the site many times over, so price objections are weak.</td></tr>
+    <tr><td>Email available</td><td>10</td><td>The cheapest channel, and the only one that can be fully automated.</td></tr>
+    <tr><td>Phone available</td><td>5</td><td>A fallback channel, and proof the business is active.</td></tr>
+  </tbody></table></div>
+  <p><b>Guard:</b> weights are a starting assumption. Stage 10 replaces them with measured close rates once there are 30 or more outcomes.</p>
+</section>
+
+<section id="research">
+  <div class="eyebrow">Stage 3</div>
+  <h2>Research dossier: understand the business before writing a word</h2>
+  <ul>
+    <li><b>From OpenStreetMap:</b> name, trade, address, phone, email, hours, listed services (for example "brakes", "kids' cuts"), and location.</li>
+    <li><b>From the local market:</b> how many competitors are listed and how many have a real website. This gives the email one true, specific sentence.</li>
+    <li><b>From the trade playbook:</b> standard services, common questions and the right tone for that trade.</li>
+    <li><b>From the owner:</b> the pitch page asks "Did I get your services right?" as a tap-to-confirm checklist. Their answer comes back by email and updates the profile.</li>
+  </ul>
+  <p><b>Rule.</b> Never state anything that isn't in the dossier. A comparison like "better than most" is only allowed once it has been measured. <b>Why:</b> one false claim kills trust and the deal. <b>Guard:</b> the writing checker rejects missing-data leaks, and the facts function can only use measured fields.</p>
+</section>
+
+<section id="build">
+  <div class="eyebrow">Stage 4</div>
+  <h2>Build: preview site and 3D pitch</h2>
+  <p><b>Rule.</b> Build before asking. <b>Why:</b> showing the result removes the buyer's hardest job, which is imagining it. The question changes from "do I want a website" to "do I want this one".</p>
+  <p><b>Motion rule:</b> 3D is used only where it carries meaning. The devices in the pitch show "this is your site, already running". The rating card tilts because it's proof worth noticing. Text, prices and buttons never move, because readability and tap accuracy matter more there. Motion is off when the visitor's device asks for reduced motion.</p>
+  <p><b>Quality gates before anything ships:</b> HTML structure, injection escaping, valid search data, no sideways scroll at 3 widths, every 3D screen loads, no script errors, every link resolves. These run automatically; one failure blocks the batch.</p>
+</section>
+
+<section id="outreach">
+  <div class="eyebrow">Stage 5</div>
+  <h2>Outreach: reaching the inbox, and sounding like a person</h2>
+  <div class="tbl"><table><thead><tr><th>Decision</th><th>Setting</th><th>Logic</th></tr></thead><tbody>
+    <tr><td>Format</td><td>Plain text, one link</td><td>Images, HTML and many links are what spam filters look for in cold mail.</td></tr>
+    <tr><td>Volume ramp</td><td>15/day in week 1, +5/day each week, cap 40</td><td>A new sender is trusted slowly. A sudden spike gets a Gmail account restricted.</td></tr>
+    <tr><td>Timing</td><td>Weekdays, 8am–5pm in their time zone, 45–140 s apart</td><td>Owners read email around jobs. Even spacing looks like a person typing.</td></tr>
+    <tr><td>Sequence</td><td>Day 0, 3, 7, 14, then stop</td><td>Most replies come from follow-ups. More than four messages becomes harassment.</td></tr>
+    <tr><td>Voice</td><td>Varied phrasing per business, 60–120 words</td><td>Identical emails get flagged and feel automated. A checker blocks AI-sounding phrases, long sentences and em dashes.</td></tr>
+    <tr><td>Truthfulness</td><td>Only facts from the dossier</td><td>Credibility is the whole sale.</td></tr>
+    <tr><td>Compliance</td><td>Real name, postal address, working opt-out</td><td>Required by CAN-SPAM. Opt-outs are permanent and checked before every send.</td></tr>
+  </tbody></table></div>
+  <p><b>Measured by</b> delivery rate, reply rate, and replies per opening and subject variant. <b>Guard:</b> if bounces pass 5% or spam complaints appear, sending pauses automatically.</p>
+</section>
+
+<section id="replies">
+  <div class="eyebrow">Stage 6</div>
+  <h2>Replies: answer within the hour, by intent</h2>
+  <p><b>Why speed:</b> the first business to answer a lead usually wins it. A reply sitting for a day goes cold.</p>
+  <div class="tbl"><table><thead><tr><th>Intent</th><th>Detected by</th><th>Automatic action</th></tr></thead><tbody>
+    <tr><td>Yes / interested</td><td>"yes", "let's do it", "how do we start"</td><td>Send the payment link and ask for photos and changes. Book a call if they asked for one.</td></tr>
+    <tr><td>Price question</td><td>"how much", "cost", "price"</td><td>Answer with the exact price, what's included and "you pay once you're happy".</td></tr>
+    <tr><td>Change request</td><td>"can you change", "add", "wrong", service list replies</td><td>Update the profile, rebuild the preview and send the new link.</td></tr>
+    <tr><td>Not now</td><td>"busy", "maybe later", "next month"</td><td>Stop the sequence and schedule one check-in in 60 days.</td></tr>
+    <tr><td>Opt-out</td><td>"unsubscribe", "stop", "remove"</td><td>Suppress permanently, with no reply.</td></tr>
+    <tr><td>Anything else</td><td>No confident match</td><td><b>Escalate to you</b> in the daily report, with a drafted answer to approve.</td></tr>
+  </tbody></table></div>
+  <p><b>Guard:</b> the system never negotiates price, promises results, or discusses contracts or refunds. Those always go to you.</p>
+</section>
+
+<section id="money">
+  <div class="eyebrow">Stage 7</div>
+  <h2>Money: straight to you</h2>
+  <ul>
+    <li>Payment links come from <b>your</b> Stripe account, so money goes to your bank directly. The system never holds money or card data.</li>
+    <li>When Stripe emails you "payment received", the system reads it from your inbox, matches it to the client and starts delivery.</li>
+    <li>The monthly fee is a Stripe subscription. Failed renewals produce a polite reminder email, and after 14 days the item goes to you.</li>
+  </ul>
+  <p><b>Why this design:</b> payouts must legally sit in an account verified in your name, and keeping money out of the automation means a bug can never move it.</p>
+</section>
+
+<section id="delivery">
+  <div class="eyebrow">Stage 8</div>
+  <h2>Delivery: live within 72 hours of payment</h2>
+  <ul>
+    <li>A short intake email collects photos, logo, final services and service areas. Anything missing falls back to the confirmed preview.</li>
+    <li>The client registers the domain in their own name (about $12 a year). <b>Why:</b> ownership builds trust and removes any lock-in objection.</li>
+    <li>The system builds the live site without the preview banner and with search indexing on. It deploys to your hosting account and connects the quote form to the owner's email.</li>
+    <li><b>Guard:</b> the live site passes the same quality gates as the previews before it's switched on.</li>
+  </ul>
+</section>
+
+<section id="retention">
+  <div class="eyebrow">Stage 9</div>
+  <h2>Retention: keep the site true to the business</h2>
+  <p><b>Rule.</b> Every 60 days, each client gets a one-line check-in: "Anything change? New services, prices, hours, photos?" Replies update the site automatically.</p>
+  <p><b>Why:</b> a stale site is the main reason a client stops seeing value and cancels. Regular, useful contact lowers churn, which is the compounding term in the objective.</p>
+  <p><b>Upsells, offered only when there's a reason:</b> a review-request system for clients with fewer than 20 reviews ($99/mo), and a Google profile tune-up for clients whose profile is incomplete ($150). Referral ask at day 30 if the client is happy.</p>
+</section>
+
+<section id="learning">
+  <div class="eyebrow">Stage 10</div>
+  <h2>Learning: the system improves its own odds</h2>
+  <ul>
+    <li>Every email records which opening, subject and question it used. Replies are counted per variant.</li>
+    <li>After 30 sends per variant, weaker variants get picked less often and stronger ones more (Thompson sampling: winners get more traffic in proportion to how likely they are to be best, while the rest keep a small share so the system keeps learning).</li>
+    <li>Lead-score weights are refit from real outcomes (won/lost) once there are 30 or more.</li>
+    <li>Market cells are re-ranked by measured close rate, not assumed value.</li>
+  </ul>
+  <p><b>Why:</b> the starting numbers are educated guesses. Only your own data says what works in your market.</p>
+</section>
+
+<section id="orchestration">
+  <div class="eyebrow">Orchestration</div>
+  <h2>Who runs what, and when</h2>
+  <div class="tbl"><table><thead><tr><th>When</th><th>Job</th><th>Done by</th></tr></thead><tbody>
+    <tr><td>Weekdays 8:40am</td><td>Read inbox, classify replies, send answers, record payments, pause on bounce spikes</td><td>Scheduled Claude session with your Gmail connector</td></tr>
+    <tr><td>Weekdays 9am–4pm</td><td>Send due follow-ups first, then new emails, within the day's cap</td><td>Same session, spread through the day</td></tr>
+    <tr><td>Mondays</td><td>Find new leads, rebuild the market ranking, generate sites and pitches, run quality gates, publish</td><td>Scheduled session</td></tr>
+    <tr><td>Daily 5pm</td><td>Report to you: sent, replies, money in, anything needing you (usually nothing)</td><td>Email to your inbox</td></tr>
+    <tr><td>Every 60 days per client</td><td>Check-in and site updates</td><td>Scheduled session</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="tools">
+  <div class="eyebrow">Tools</div>
+  <h2>What the system uses, and what it deliberately doesn't</h2>
+  <div class="cols">
+    <div class="box"><h3>Used</h3><ul>
+      <li><b>Gmail connector:</b> sending, reading replies and detecting payments.</li>
+      <li><b>Google Calendar connector:</b> booking calls when a prospect asks for one.</li>
+      <li><b>Google Drive connector:</b> client photos, logos and intake files.</li>
+      <li><b>Scheduled Claude sessions:</b> the daily operator that runs every stage.</li>
+      <li><b>OpenStreetMap:</b> free business and market data, no key needed.</li>
+      <li><b>GitHub:</b> code, version history, and tests on every change.</li>
+      <li><b>Stripe (your account):</b> payments and subscriptions.</li>
+      <li><b>Netlify (your account):</b> hosting for previews and client sites.</li>
+    </ul></div>
+    <div class="box"><h3>Not used, and why</h3><ul>
+      <li><b>Klaviyo / bulk email tools:</b> they're for opted-in lists. Using them for cold email breaks their terms and gets accounts banned.</li>
+      <li><b>Cold SMS:</b> US TCPA fines per message far outweigh the upside.</li>
+      <li><b>Scraped personal emails:</b> legal risk, and bounce-prone. Only listed business contacts are used.</li>
+      <li><b>Paid lead databases:</b> not until the free source runs dry. Spend only once there's proven return.</li>
+      <li><b>AI-generated reviews or claims:</b> never. Only real facts and real quotes.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="eyebrow">Risk register</div>
+  <h2>What can go wrong, and what stops it</h2>
+  <div class="tbl"><table><thead><tr><th>Risk</th><th>Likelihood</th><th>Guard</th></tr></thead><tbody>
+    <tr><td>Gmail restricts the account</td><td>Medium</td><td>Volume ramp, daily cap, plain text, auto-pause on bounces. Use a dedicated business Gmail, not your personal one.</td></tr>
+    <tr><td>Messages read as spam or AI</td><td>Medium</td><td>Writing checker, varied phrasing, real facts only.</td></tr>
+    <tr><td>Legal complaint</td><td>Low</td><td>CAN-SPAM fields, permanent opt-outs, no SMS, previews marked "not affiliated" and hidden from search.</td></tr>
+    <tr><td>Wrong info on a client site</td><td>Medium</td><td>Owner confirms services before launch, plus check-ins every 60 days.</td></tr>
+    <tr><td>Automation says something it shouldn't</td><td>Low</td><td>Fixed set of allowed actions. Anything unclear escalates to you with a draft.</td></tr>
+    <tr><td>Free data source goes down</td><td>Medium</td><td>Retries with backoff. The pipeline also accepts any CSV, including Google Maps exports.</td></tr>
+    <tr><td>Low reply rate</td><td>Expected at first</td><td>Learning loop, cell retirement, and a weekly review of the numbers.</td></tr>
+  </tbody></table></div>
+  <div class="note"><b>No system can promise income.</b> The design makes each step measurable and self-correcting. Results depend on the market's response, which only shows up once emails go out.</div>
+</section>
+
+<section id="you">
+  <div class="eyebrow">What only you can do</div>
+  <h2>About 45 minutes, once</h2>
+  <p>These need a real person by law, or by the provider's own rules. Nothing can do them on your behalf.</p>
+  <div class="tbl"><table><thead><tr><th>Item</th><th>Why it has to be you</th></tr></thead><tbody>
+    <tr><td>Your name and a postal address</td><td>US law requires them in every commercial email. A PO box or virtual mailbox is fine.</td></tr>
+    <tr><td>A dedicated Gmail, connected to Claude</td><td>Emails go out under your identity. A separate account protects your personal one.</td></tr>
+    <tr><td>Stripe account + two payment links</td><td>Identity verification, and payouts to your bank.</td></tr>
+    <tr><td>Netlify account + access token</td><td>Sites are hosted under your ownership.</td></tr>
+    <tr><td>Approve the daily scheduled run</td><td>Automation acts in your name, so it starts only once you've seen the first batch.</td></tr>
+  </tbody></table></div>
+  <p>After that, you only hear from the system in the daily report, and only need to act on escalations: refunds, disputes and unusual questions.</p>
+</section>
+
+<section id="status">
+  <div class="eyebrow">Build status</div>
+  <h2>Where the build is</h2>
+  <div class="tbl"><table><thead><tr><th>Part</th><th>Status</th><th>Notes</th></tr></thead><tbody>
+    <tr><td>Lead scoring, preview sites, 3D pitch pages</td><td><span class="pill done">Built + tested</span></td><td>Security, layout and browser checks pass.</td></tr>
+    <tr><td>Email sequence engine (caps, threading, opt-outs, bounces)</td><td><span class="pill done">Built + tested</span></td><td></td></tr>
+    <tr><td>Human-sounding writing engine + checker</td><td><span class="pill done">Built</span></td><td>Tests for the checker are next.</td></tr>
+    <tr><td>OpenStreetMap lead finder + market stats</td><td><span class="pill now">Built, live test pending</span></td><td>The network rule for the data server is still taking effect.</td></tr>
+    <tr><td>Market-cell ranking (stage 1)</td><td><span class="pill next">Next</span></td><td></td></tr>
+    <tr><td>Service checklist on pitch pages + restrained 3D on client sites</td><td><span class="pill next">Next</span></td><td></td></tr>
+    <tr><td>Reply intent engine + allowed actions (stage 6)</td><td><span class="pill next">Next</span></td><td></td></tr>
+    <tr><td>Gmail-driven operator + daily report + payment detection</td><td><span class="pill next">Next</span></td><td></td></tr>
+    <tr><td>Variant learning (stage 10)</td><td><span class="pill next">Next</span></td><td></td></tr>
+    <tr><td>Scheduled daily run</td><td><span class="pill you">Needs your setup first</span></td><td>Starts once the items in "What only you can do" are in place.</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+</div>
