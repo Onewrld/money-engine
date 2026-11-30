@@ -136,3 +136,16 @@ class PipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MotionTests(unittest.TestCase):
+    def test_every_trade_has_a_scene_that_rests_on_its_final_frame(self):
+        from agency import motion
+        for k in list(trades.TRADES) + ["unknown"]:
+            svg, css = motion.scene(k)
+            self.assertTrue(svg.startswith("<svg") and svg.endswith("</svg>"))
+            self.assertIn('aria-label="', svg)
+            # all animation lives behind the reduced-motion guard, so the resting state is the final frame
+            head, _, guarded = css.partition("@media (prefers-reduced-motion:no-preference){")
+            self.assertNotIn("animation:", head)
+        self.assertNotEqual(motion.scene("roofing")[0], motion.scene("plumbing")[0])

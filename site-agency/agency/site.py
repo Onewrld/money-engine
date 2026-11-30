@@ -60,6 +60,9 @@ def build_site(biz: dict, agency: dict, preview: bool = True) -> str:
     areas = biz.get("service_areas") or [city]
     years = biz.get("years_in_business")
     year = biz.get("year", 2026)
+    from .motion import scene
+    trade_key = next((k for k, v in trades.TRADES.items() if v is t), "")
+    sig_svg, sig_css = scene(trade_key)
 
     trust = []
     if rating and nrev:
@@ -206,6 +209,9 @@ footer b{{color:#fff}}
  .mobile-call{{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}}
  footer{{padding-bottom:96px}}
 }}
+{sig_css}
+.sig-wrap{{color:#fff;margin-bottom:22px}}
+.hero-card{{transition:transform .25s ease-out;transform-style:preserve-3d}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important;scroll-behavior:auto!important}}}}
 </style>
 </head>
@@ -220,6 +226,7 @@ footer b{{color:#fff}}
 <main>
 <section class="hero" style="padding:0"><div class="wrap">
  <div>
+  <div class="sig-wrap">{sig_svg}</div>
   <span class="eyebrow">{E(t['label'])} · {E(city)}</span>
   <h1>{E(headline)}</h1>
   <p class="lead">{E(sub)}</p>
@@ -287,6 +294,19 @@ footer b{{color:#fff}}
  <div>{f'<a href="tel:{phone_href}">{E(phone)}</a><br>' if phone_href else ''}© {year} {E(name)}</div>
 </div></footer>
 {f'<a class="btn primary mobile-call" href="tel:{phone_href}">Call now · {E(phone)}</a>' if phone_href else ''}
+<script>
+// 3D tilt on the rating card only: it's the proof worth noticing. Desktop pointers only, never for reduced motion.
+(function(){{
+  var c=document.querySelector('.hero-card');
+  if(!c||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var h=c.closest('.hero');
+  h.addEventListener('pointermove',function(e){{
+    var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform='perspective(800px) rotateY('+(x*10).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';
+  }});
+  h.addEventListener('pointerleave',function(){{c.style.transform='';}});
+}})();
+</script>
 </body>
 </html>
 """
