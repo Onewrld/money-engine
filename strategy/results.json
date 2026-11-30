@@ -1,0 +1,302 @@
+[
+ {
+  "scenario": "email_only",
+  "runs": 10000,
+  "month1_net": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 530.0
+  },
+  "month3_net": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 530.0
+  },
+  "month12_net": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 47.0
+  },
+  "cash_12_months": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 1923.0
+  },
+  "mrr_month12": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 49.0
+  },
+  "clients_month12": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 1.0
+  },
+  "p_no_client_by_month1": 0.837,
+  "p_no_client_by_month3": 0.546,
+  "p_email_leads_exhausted_by_m12": 1.0,
+  "sensitivity": {
+   "interested_rate": 0.28,
+   "market_size": 0.21,
+   "close_rate": 0.16,
+   "email_coverage": 0.12,
+   "inbox_rate": 0.1,
+   "monthly_churn": -0.03,
+   "restriction_prob": -0.0
+  },
+  "monthly_net_p50": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "scenario": "multichannel",
+  "runs": 10000,
+  "month1_net": {
+   "bad_p10": 530.0,
+   "typical_p50": 2118.0,
+   "good_p90": 4237.0
+  },
+  "month3_net": {
+   "bad_p10": 189.0,
+   "typical_p50": 1050.0,
+   "good_p90": 3499.0
+  },
+  "month12_net": {
+   "bad_p10": 95.0,
+   "typical_p50": 284.0,
+   "good_p90": 662.0
+  },
+  "cash_12_months": {
+   "bad_p10": 3678.0,
+   "typical_p50": 9503.0,
+   "good_p90": 19046.0
+  },
+  "mrr_month12": {
+   "bad_p10": 98.0,
+   "typical_p50": 294.0,
+   "good_p90": 686.0
+  },
+  "clients_month12": {
+   "bad_p10": 2.0,
+   "typical_p50": 6.0,
+   "good_p90": 14.0
+  },
+  "p_no_client_by_month1": 0.038,
+  "p_no_client_by_month3": 0.004,
+  "p_email_leads_exhausted_by_m12": 1.0,
+  "sensitivity": {
+   "market_size": 0.59,
+   "call_conv": 0.57,
+   "email_coverage": -0.19,
+   "interested_rate": 0.07,
+   "monthly_churn": -0.06,
+   "inbox_rate": 0.02,
+   "close_rate": 0.02,
+   "restriction_prob": 0.01,
+   "calls_per_week": 0.0
+  },
+  "monthly_net_p50": [
+   2118.0,
+   1872.0,
+   1050.0,
+   520.0,
+   426.0,
+   426.0,
+   378.0,
+   378.0,
+   331.0,
+   331.0,
+   331.0,
+   284.0
+  ]
+ },
+ {
+  "scenario": "gmail_national",
+  "runs": 10000,
+  "month1_net": {
+   "bad_p10": 0.0,
+   "typical_p50": 0.0,
+   "good_p90": 530.0
+  },
+  "month3_net": {
+   "bad_p10": 0.0,
+   "typical_p50": 47.0,
+   "good_p90": 1059.0
+  },
+  "month12_net": {
+   "bad_p10": 47.0,
+   "typical_p50": 236.0,
+   "good_p90": 1106.0
+  },
+  "cash_12_months": {
+   "bad_p10": 861.0,
+   "typical_p50": 3546.0,
+   "good_p90": 8048.0
+  },
+  "mrr_month12": {
+   "bad_p10": 49.0,
+   "typical_p50": 196.0,
+   "good_p90": 441.0
+  },
+  "clients_month12": {
+   "bad_p10": 1.0,
+   "typical_p50": 4.0,
+   "good_p90": 9.0
+  },
+  "p_no_client_by_month1": 0.837,
+  "p_no_client_by_month3": 0.382,
+  "p_email_leads_exhausted_by_m12": 0.0,
+  "sensitivity": {
+   "interested_rate": 0.63,
+   "close_rate": 0.4,
+   "inbox_rate": 0.18,
+   "monthly_churn": -0.04,
+   "restriction_prob": -0.03
+  },
+  "monthly_net_p50": [
+   0.0,
+   0.0,
+   47.0,
+   95.0,
+   95.0,
+   142.0,
+   142.0,
+   189.0,
+   189.0,
+   236.0,
+   236.0,
+   236.0
+  ]
+ },
+ {
+  "scenario": "email_scaled",
+  "runs": 10000,
+  "month1_net": {
+   "bad_p10": -22.0,
+   "typical_p50": -22.0,
+   "good_p90": 1037.0
+  },
+  "month3_net": {
+   "bad_p10": 25.0,
+   "typical_p50": 649.0,
+   "good_p90": 2191.0
+  },
+  "month12_net": {
+   "bad_p10": 262.0,
+   "typical_p50": 1226.0,
+   "good_p90": 2985.0
+  },
+  "cash_12_months": {
+   "bad_p10": 4143.0,
+   "typical_p50": 11850.0,
+   "good_p90": 24608.0
+  },
+  "mrr_month12": {
+   "bad_p10": 196.0,
+   "typical_p50": 637.0,
+   "good_p90": 1323.0
+  },
+  "clients_month12": {
+   "bad_p10": 4.0,
+   "typical_p50": 13.0,
+   "good_p90": 27.0
+  },
+  "p_no_client_by_month1": 0.567,
+  "p_no_client_by_month3": 0.084,
+  "p_email_leads_exhausted_by_m12": 0.0,
+  "sensitivity": {
+   "interested_rate": 0.74,
+   "close_rate": 0.46,
+   "inbox_rate": 0.18,
+   "monthly_churn": -0.05,
+   "restriction_prob": -0.04
+  },
+  "monthly_net_p50": [
+   -22.0,
+   555.0,
+   649.0,
+   744.0,
+   791.0,
+   933.0,
+   980.0,
+   1028.0,
+   1117.0,
+   1132.0,
+   1217.0,
+   1226.0
+  ]
+ },
+ {
+  "scenario": "scaled_plus_local",
+  "runs": 10000,
+  "month1_net": {
+   "bad_p10": 508.0,
+   "typical_p50": 2096.0,
+   "good_p90": 4744.0
+  },
+  "month3_net": {
+   "bad_p10": 555.0,
+   "typical_p50": 1992.0,
+   "good_p90": 4489.0
+  },
+  "month12_net": {
+   "bad_p10": 545.0,
+   "typical_p50": 1595.0,
+   "good_p90": 3290.0
+  },
+  "cash_12_months": {
+   "bad_p10": 11300.0,
+   "typical_p50": 21963.0,
+   "good_p90": 36731.0
+  },
+  "mrr_month12": {
+   "bad_p10": 490.0,
+   "typical_p50": 980.0,
+   "good_p90": 1720.0
+  },
+  "clients_month12": {
+   "bad_p10": 10.0,
+   "typical_p50": 20.0,
+   "good_p90": 35.0
+  },
+  "p_no_client_by_month1": 0.025,
+  "p_no_client_by_month3": 0.0,
+  "p_email_leads_exhausted_by_m12": 0.0,
+  "sensitivity": {
+   "interested_rate": 0.58,
+   "close_rate": 0.37,
+   "market_size": 0.34,
+   "call_conv": 0.33,
+   "inbox_rate": 0.16,
+   "email_coverage": -0.13,
+   "monthly_churn": -0.08,
+   "restriction_prob": -0.03,
+   "calls_per_week": 0.01
+  },
+  "monthly_net_p50": [
+   2096.0,
+   2427.0,
+   1992.0,
+   1604.0,
+   1463.0,
+   1453.0,
+   1453.0,
+   1463.0,
+   1500.0,
+   1510.0,
+   1548.0,
+   1595.0
+  ]
+ }
+]

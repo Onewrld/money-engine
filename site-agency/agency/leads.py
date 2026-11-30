@@ -96,7 +96,7 @@ def outreach(lead: dict, agency: dict, preview_url: str, market: dict | None = N
     subject, body = voice.email(lead, agency, preview_url, market)
     me = agency["owner"].split(" ")[0]
     sn = voice.short_name(lead["name"])
-    call = (f"\"Hi, is this the owner of {sn}? This is {me}, I'm local. I build websites for "
+    call = (f"\"Hi, is this the owner of {sn}? This is {me}. I build websites for "
             f"{voice.PLURAL.get(lead['trade_key'], 'local businesses')} and I actually already made one for you. "
             f"Could I text or email you the link? Takes thirty seconds to look at.\"\n"
             f"  Yes: get their email or mobile, send it while you're on the phone, ask what they'd change.\n"

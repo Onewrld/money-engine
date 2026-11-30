@@ -1,0 +1,119 @@
+<title>Agency Strategy Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column; numbers in tables; failure scenarios as a scannable register. */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --fg:#13161D; --muted:#5B6372; --line:#DFE3EA;
+  --accent:#2453C9; --accent-soft:#E6ECFB; --good:#127254; --good-soft:#E2F4EC; --warn:#A35B00; --warn-soft:#FBEFDC; --bad:#B42318; --bad-soft:#FBE7E5;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0E1117; --surface:#161A23; --fg:#E7EAF1; --muted:#9AA3B5; --line:#272D3A; --accent:#86A7FF; --accent-soft:#1B2540;
+  --good:#4CC79B; --good-soft:#12271F; --warn:#F0B45A; --warn-soft:#2B2213; --bad:#FF8A80; --bad-soft:#2E1614; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1117; --surface:#161A23; --fg:#E7EAF1; --muted:#9AA3B5; --line:#272D3A; --accent:#86A7FF; --accent-soft:#1B2540;
+  --good:#4CC79B; --good-soft:#12271F; --warn:#F0B45A; --warn-soft:#2B2213; --bad:#FF8A80; --bad-soft:#2E1614; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15.5px/1.65 var(--body);margin:0}
+main{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 96px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:0 0 12px}
+section{padding-top:52px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent);margin-bottom:8px}
+.lede{font-size:18px;color:var(--muted);margin-top:14px;max-width:720px}
+.verdict{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px}
+.verdict p:last-child{margin:0}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--bg)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+tr.pick td{background:var(--good-soft)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.high{background:var(--bad-soft);color:var(--bad)} .med{background:var(--warn-soft);color:var(--warn)} .low{background:var(--good-soft);color:var(--good)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14.5px}
+.decisions{display:grid;gap:12px}
+.d{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.d .why{color:var(--muted);font-size:14.5px;margin:0}
+ul{padding-left:20px;margin:0 0 12px} li{margin:4px 0}
+.src{font-size:13.5px;color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<main>
+<header>
+  <div class="eyebrow">Money Engine · strategy review</div>
+  <h1>Will this actually make money? What the research and 10,000 simulated years say</h1>
+  <p class="lede">Before building more, this tests the business itself: real market data, a simulation of the first year under thousands of different conditions, and every way it could go wrong.</p>
+  <div class="verdict">
+    <p><b>Verdict.</b> The original plan (one Gmail, one city, email only) typically makes <b>$0</b> in a year: one city's reachable businesses run out within months. The business works when email goes <b>nationwide</b> from <b>proper business inboxes</b>, and works best with <b>local calls added</b>. Copy quality and reply handling, not more features, decide most of the outcome.</p>
+  </div>
+</header>
+
+<section>
+  <div class="eyebrow">1 · Research</div>
+  <h2>What the market data says</h2>
+  <div class="tbl"><table><thead><tr><th>Finding</th><th>What it means for us</th></tr></thead><tbody>
+    <tr><td>About 17% of US small businesses have no website (Clutch, 2025); other surveys say up to ~29%.</td><td>"No website" is a niche, not most businesses. Businesses with a weak site (social page only, outdated) must be targets too.</td></tr>
+    <tr><td>Cold email reply rates average ~3–4.5% for any reply; local-service campaigns can do better. Interested replies are a fraction of that.</td><td>Expect roughly 1 interested owner per 70–250 emails delivered. Volume and follow-ups are needed.</td></tr>
+    <tr><td>Google asks senders to keep spam complaints under 0.1% and gives little help once they pass 0.3%.</td><td>Personal Gmail is too risky. Sending stays slow, relevant and easy to opt out of.</td></tr>
+    <tr><td>Free AI builders now make basic sites from a Google profile.</td><td>"A website" is becoming a commodity. We sell <b>more calls</b>: done-for-you site + Google profile + reviews + upkeep.</td></tr>
+    <tr><td>Care plans range from about $29 to $499/month.</td><td>$49/month is low-risk for owners and leaves room for upsells.</td></tr>
+  </tbody></table></div>
+  <p class="src">Sources: <a href="https://clutch.co/press-releases/smb-websites-2025">Clutch 2025</a> · <a href="https://instantly.ai/blog/cold-email-reply-rate-benchmarks">Instantly benchmarks</a> · <a href="https://mailshake.com/?p=17401">Mailshake 2026</a> · <a href="https://www.apollo.io/insights/what-is-a-good-benchmark-for-reply-rates-in-cold-outreach">Apollo</a> · <a href="https://support.google.com/a/answer/14229414?hl=en-GB">Google sender FAQ</a> · <a href="https://localo.com/local-seo-tool/website">Localo</a> · <a href="https://seahawkmedia.com/md/pricing/">Seahawk</a>. Most benchmark sources are vendors, so the simulation uses ranges, not single numbers.</p>
+</section>
+
+<section>
+  <div class="eyebrow">2 · Simulation</div>
+  <h2>Five strategies, 10,000 simulated first years each</h2>
+  <p>Each run draws reply rate, close rate, inbox placement, cancellations, Gmail restrictions and market size from realistic ranges, then plays twelve months forward, including bad months.</p>
+  <div class="tbl"><table><thead><tr><th>Strategy</th><th class="n">Bad year (1 in 10)</th><th class="n">Typical year</th><th class="n">Good year (1 in 10)</th><th class="n">Clients at month 12</th><th class="n">Recurring/mo at month 12</th><th>Your time</th></tr></thead><tbody>
+    <tr><td>One Gmail, one city</td><td class="n">$0</td><td class="n">$0</td><td class="n">$1,900</td><td class="n">0</td><td class="n">$0</td><td>None</td></tr>
+    <tr><td>One new Gmail, nationwide</td><td class="n">$860</td><td class="n">$3,500</td><td class="n">$8,000</td><td class="n">4</td><td class="n">$196</td><td>None</td></tr>
+    <tr><td>One Gmail + local calls</td><td class="n">$3,700</td><td class="n">$9,500</td><td class="n">$19,000</td><td class="n">6</td><td class="n">$294</td><td>5–10 h/week</td></tr>
+    <tr class="pick"><td><b>3 business inboxes, nationwide</b> (~$22/mo)</td><td class="n">$4,100</td><td class="n">$11,900</td><td class="n">$24,600</td><td class="n">13</td><td class="n">$637</td><td>None</td></tr>
+    <tr class="pick"><td><b>3 inboxes + local calls</b></td><td class="n">$11,300</td><td class="n">$22,000</td><td class="n">$36,700</td><td class="n">20</td><td class="n">$980</td><td>5–10 h/week</td></tr>
+  </tbody></table></div>
+  <p><b>What moves the result most</b> in the automated setup: the share of owners who reply interested (by far), then the share of those who buy, then inbox placement. Gmail restrictions and cancellations barely move the first year. So the offer, the wording and fast, good replies get the effort.</p>
+  <div class="note">In the best automated setup there's still a 57% chance of no paying client in the first month, because sending ramps up slowly to protect the inboxes. That's expected, not failure. By month 3 the chance of still having none falls to 8%.</div>
+</section>
+
+<section>
+  <div class="eyebrow">3 · What can go wrong</div>
+  <h2>Failure scenarios and the planned response</h2>
+  <div class="tbl"><table><thead><tr><th>Scenario</th><th>Likelihood</th><th>Planned response</th></tr></thead><tbody>
+    <tr><td>No interested replies in the first 2 weeks</td><td><span class="pill high">High</span></td><td>Normal at slow sending speeds. After 300 delivered with none interested, swap the subject and opening. After 600, change the trade or offer.</td></tr>
+    <tr><td>Gmail flags or limits an inbox</td><td><span class="pill med">Medium</span></td><td>Sending stops automatically on bounce spikes. Three inboxes spread the risk. Your personal email is never used.</td></tr>
+    <tr><td>"Is this a scam? How did you get my email?"</td><td><span class="pill med">Medium</span></td><td>An honest answer: their public business listing. Offer removal and do it immediately.</td></tr>
+    <tr><td>Interested, but wants a phone call</td><td><span class="pill high">High</span></td><td>Offer two time slots on your calendar. You take the call, or it moves to email. This is the main place you're needed.</td></tr>
+    <tr><td>Endless change requests before paying</td><td><span class="pill med">Medium</span></td><td>Two rounds of changes free before payment, the rest after.</td></tr>
+    <tr><td>Pays, then goes silent (no domain, no photos)</td><td><span class="pill med">Medium</span></td><td>Launch on a free address with the confirmed preview, so they get value and the monthly plan starts.</td></tr>
+    <tr><td>Refund or chargeback</td><td><span class="pill low">Low</span></td><td>Full refund before launch. After launch it's escalated to you. Written terms go with every payment link.</td></tr>
+    <tr><td>Cancels after 3 months: "not getting calls"</td><td><span class="pill med">Medium</span></td><td>A monthly one-line report of quote requests and call clicks, so they see the value. Plus a Google profile tune-up offer.</td></tr>
+    <tr><td>Wrong info on a preview (closed business, wrong trade)</td><td><span class="pill med">Medium</span></td><td>The owner confirms services before launch. Listings marked closed are filtered out.</td></tr>
+    <tr><td>Free AI builders undercut on price</td><td><span class="pill high">High, rising</span></td><td>Compete on "done for you + more calls", not on the website itself. Every client gets the Google profile and reviews angle.</td></tr>
+    <tr><td>Message comes across as dishonest</td><td><span class="pill med">Medium</span></td><td>Fixed today: openings no longer claim a personal search or "I'm local". Every sentence must be literally true when automated.</td></tr>
+    <tr><td>Taxes on the income</td><td><span class="pill low">Certain</span></td><td>Stripe reports payouts to the IRS. Set aside about 25–30% and track income from day one.</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <div class="eyebrow">4 · Decisions</div>
+  <h2>What changes because of this</h2>
+  <div class="decisions">
+    <div class="d"><h3>Send nationwide, not to one city.</h3><p class="why">One city's reachable businesses run out within months. Email isn't tied to where you live.</p></div>
+    <div class="d"><h3>Use a business domain with 3 inboxes, about $22/month.</h3><p class="why">This roughly triples the typical first year compared with one free Gmail ($11.9k vs $3.5k). It's the only paid tool, and it's your decision. Cheaper alternative: start with one free Gmail and upgrade after the first sale.</p></div>
+    <div class="d"><h3>Sell "more calls", not "a website".</h3><p class="why">Free AI builders make plain websites a commodity. Done-for-you service plus results is what's left to sell.</p></div>
+    <div class="d"><h3>Make every sentence true.</h3><p class="why">The interested-reply rate is the biggest lever, and trust drives it. Done today.</p></div>
+    <div class="d"><h3>Local calls are optional, but they're the biggest boost.</h3><p class="why">Calls roughly double the typical first year, but they need about 5–10 hours a week of your time. The system can prepare the call list and scripts. Your call.</p></div>
+    <div class="d"><h3>Kill and pivot rules, decided in advance.</h3><p class="why">After 600 delivered emails with no interested replies, change the trade or offer. After 90 days under 2 clients, reassess the whole model with real data instead of these estimates.</p></div>
+  </div>
+</section>
+</main>

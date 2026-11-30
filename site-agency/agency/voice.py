@@ -112,14 +112,14 @@ def email(lead: dict, agency: dict, url: str, market: dict | None = None) -> tup
 
     greet = f"Hi {first}," if first else pick(["Hi,", "Hey there,", "Hi there,"], key, "greet")
     opener = {
-        "none": pick([f"I was looking for a {SINGULAR.get(trade, 'local business')} in {city} and came across {sn}, but couldn't find a website for you.",
-                      f"I came across {sn} on the map the other day and went looking for your website. Couldn't find one.",
-                      f"Quick one. I was searching {PLURAL.get(trade, 'local businesses')} in {city} and {sn} didn't have a site I could click through to."],
+        "none": pick([f"I came across {sn} while going through {PLURAL.get(trade, 'local businesses')} in {city}, and couldn't find a website for you.",
+                      f"I came across {sn} on the map and went looking for your website. Couldn't find one.",
+                      f"Quick one. I was going through {PLURAL.get(trade, 'local businesses')} in {city} and {sn} didn't have a site to click through to."],
                      key, "open-none"),
-        "weak": pick([f"I came across {sn} and tapped through to your page. It's the social page, not a website, so there's no easy way to see what you do or get a quote.",
-                      f"I was looking at {sn} online. The link goes to a social page, which is fine, but people on their phones usually bounce from those."],
+        "weak": pick([f"I came across {sn} and your link goes to a social page rather than a website. There's no easy way for people to see what you do or ask for a quote.",
+                      f"I was looking at {sn} online. Your link goes to a social page, and a lot of people searching on their phones won't dig through one to find a number."],
                      key, "open-weak"),
-        "has_site": pick([f"I was on the {sn} website from my phone and it was hard to find the number and what you charge.",
+        "has_site": pick([f"I had a look at the {sn} website. On a phone, the number and the services take some finding.",
                           f"I had a look at the {sn} site on my phone. A few small changes would make it a lot easier for people to call you."],
                          key, "open-site"),
     }[st]
